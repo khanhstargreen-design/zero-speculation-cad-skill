@@ -45,7 +45,6 @@ zero-speculation-cad-skill/
 ├── README.md                          # English overview (this file)
 ├── README.vi.md                       # Vietnamese overview
 ├── LICENSE                            # MIT License
-├── GITHUB_PUBLISH_GUIDE.md            # Repo metadata, topics, push & launch checklist
 ├── skills/
 │   └── autocad-architecture/
 │       ├── SKILL.md                   # English Agent Skill (drop into .agents/skills/ or .claude/skills/)
