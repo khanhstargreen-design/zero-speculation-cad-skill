@@ -9,6 +9,8 @@
 
 [Tiếng Việt (README.vi.md)](README.vi.md)
 
+![Zero-Speculation PDF to AutoCAD Drafting](assets/screenshot_1_cad_verified.png)
+
 ---
 
 ## Why This Exists
