@@ -1,0 +1,18 @@
+# Local / OS noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+
+# Private CAD / PDF files (never commit client drawings)
+*.dwg
+*.dxf
+*.pdf
+*.blend
+*.blend1
+
+# Python
+__pycache__/
+*.pyc
+.venv/
