@@ -21,6 +21,7 @@ Khi dùng LLM để dựng bản vẽ kiến trúc trong AutoCAD qua MCP, hầu 
 | **Dính bắt điểm `OSMODE`** | AutoCAD bật `OSMODE = 4133`, lệnh `LINE`/`PLINE` tự nhảy vào entity kế bên. | Ép `(setvar "OSMODE" 0)` và ưu tiên tạo thực thể trực tiếp bằng `(entmake ...)`. |
 | **Tự sửa khi lệch bản vẽ** | Mặt bằng ghi `1820 mm` nhưng Mặt cắt ghi `1670 mm`, AI tự lấy trung bình hoặc chọn đại. | **Discrepancy Protocol**: dừng lại, ghi log cả 2 nguồn và chờ xác nhận. |
 | **Treo lệnh `SAVEAS`** | Khi `FILEDIA = 1`, lệnh `SAVEAS` treo dialog hoặc không ghi được file ra đĩa. | Dùng ActiveX `(vla-SaveAs ...)` kèm bước kiểm tra tồn tại và dung lượng file `.dwg`. |
+| **File `.dwg` giả dạng** | Script đổi tên file ASCII DXF sang `.dwg`, khiến AutoCAD / `accoreconsole` crash. | Kèm script kiểm tra header nhị phân (`AC10xx` vs `0\\r\\nSECTION`) bằng Python stdlib. |
 
 ---
 
@@ -30,6 +31,6 @@ Khi dùng LLM để dựng bản vẽ kiến trúc trong AutoCAD qua MCP, hầu 
 2. Vượt qua **Geometry Gate** (không còn kích thước thiếu hoặc `DISCREPANCY` chưa xử lý).
 3. Dựng CAD qua MCP với `OSMODE = 0` và ưu tiên `(entmake ...)`.
 4. Chạy **3-level Read-Back** bằng [`scripts/readback_verify.lsp`](scripts/readback_verify.lsp): đếm entity theo layer, đọc đỉnh polyline, đọc mã DXF `42` của `DIMENSION`.
-5. Lưu `.dwg` bằng `vla-SaveAs` và xác nhận file thực tế trên đĩa cứng.
+5. Lưu `.dwg` bằng `vla-SaveAs` và chạy `python scripts/verify_dwg_dxf_header.py output.dwg` để xác nhận file nhị phân thật trên đĩa cứng.
 
 Xem bản đầy đủ tiếng Anh tại [README.md](README.md) và hướng dẫn sử dụng chi tiết trong [`skills/autocad-architecture/SKILL.vi.md`](skills/autocad-architecture/SKILL.vi.md).

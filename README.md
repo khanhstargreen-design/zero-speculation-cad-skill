@@ -21,6 +21,7 @@ When LLMs draw architectural plans in AutoCAD via MCP, they almost always fail i
 | **Osnap Hijacking** | AutoCAD leaves `OSMODE = 4133` enabled, so `LINE`/`PLINE` commands silently snap to nearby entities. | Forces `(setvar "OSMODE" 0)` and prefers direct DXF database creation via `(entmake ...)`. |
 | **Silent Discrepancies** | When Plan (`HT-01`) says `1820 mm` and Section (`KT-02`) says `1670 mm`, agents silently average or pick one. | **Discrepancy Protocol**: freeze, log both values with sheet references, and ask before drawing. |
 | **Hanging `SAVEAS`** | Automated `SAVEAS` stalls waiting for a GUI dialog when `FILEDIA = 1`, or writes nothing to disk. | Uses ActiveX `(vla-SaveAs ...)` followed by a mandatory disk existence and byte-size check. |
+| **Fake `.dwg` Exports** | Scripts rename an ASCII DXF file to `.dwg`, which silently crashes AutoCAD / `accoreconsole`. | Includes a zero-dependency binary header verifier (`AC10xx` vs. `0\\r\\nSECTION`). |
 
 ---
 
@@ -53,7 +54,8 @@ zero-speculation-cad-skill/
 │   ├── dimension_table_template.md    # Mandatory Dimension Table + Geometry Gate checklist
 │   └── discrepancy_log_template.md    # Sheet-to-sheet conflict tracker
 ├── scripts/
-│   └── readback_verify.lsp            # AutoLISP helpers: layers, OSMODE=0, read-back, vla-SaveAs
+│   ├── readback_verify.lsp            # AutoLISP helpers: layers, OSMODE=0, read-back, vla-SaveAs
+│   └── verify_dwg_dxf_header.py       # Stdlib Python check: binary DWG magic vs. disguised DXF
 └── examples/
     └── synthetic_room_example.md      # Clean 6000 × 4000 mm end-to-end walkthrough
 ```
@@ -74,6 +76,10 @@ Copy `skills/autocad-architecture/` into your agent's skills directory:
 2. Confirm every **Geometry Gate** item is checked (`Confirmed`, zero unresolved `DISCREPANCY`).
 3. Let the agent draw via AutoCAD MCP using `(setvar "OSMODE" 0)` and `(entmake ...)` — never interpolating from PDF vector paths.
 4. Load [`scripts/readback_verify.lsp`](scripts/readback_verify.lsp) in AutoCAD to verify entity counts, polyline vertices, and real DXF code `42` dimension values before saving with `vla-SaveAs`.
+5. Run the binary header check on your saved output (zero dependencies, Python 3.9+):
+   ```bash
+   python scripts/verify_dwg_dxf_header.py output.dwg
+   ```
 
 ---
 
